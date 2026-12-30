@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subrata Ghosh | Facebook &amp; YouTube Content Creator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sticky Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <span class="brand-badge">SG</span>
+        <span>Subrata Ghosh</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="nav-item active">Home</a>
+
+        <div class="dropdown">
+          <button class="nav-item dropdown-btn" type="button">My Contents &#9662;</button>
+          <div class="dropdown-menu">
+            <a href="#my-contents">Browse My Contents</a>
+            <button type="button" class="dropdown-action" onclick="openUploadModal('my')">+ Upload New Content</button>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <button class="nav-item dropdown-btn" type="button">My Popular Content &#9662;</button>
+          <div class="dropdown-menu">
+            <a href="#popular-content">Browse Popular Content</a>
+            <button type="button" class="dropdown-action" onclick="openUploadModal('popular')">+ Upload Popular Content</button>
+          </div>
+        </div>
+
+        <a href="#engagement" class="nav-item">Top Fans</a>
+        <a href="#about" class="nav-item">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="btn btn-icon" title="Toggle Dark/Light Mode" aria-label="Toggle Theme">&#9788;</button>
+        <button id="authBtn" class="btn btn-primary" onclick="openAuthModal()">Sign In</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="pill">Facebook &amp; YouTube Content Creator</span>
+        <h1>Welcome to <span class="accent">Subrata Ghosh</span>'s Official Hub</h1>
+        <p>
+          Explore Videos, Reels, insightful Text posts, and High-Resolution Photos — all in one fast, clean creator website.
+        </p>
+        <div class="hero-buttons">
+          <a href="#latest-content" class="btn btn-primary">Explore Latest Content</a>
+          <button class="btn btn-outline" onclick="openUploadModal('my')">Upload Content</button>
+        </div>
+        <div class="stats-row">
+          <div class="stat-card">
+            <strong id="statTotal">0</strong>
+            <span>Total Posts</span>
+          </div>
+          <div class="stat-card">
+            <strong>YouTube</strong>
+            <span>Subscribers Hub</span>
+          </div>
+          <div class="stat-card">
+            <strong>Facebook</strong>
+            <span>Followers Hub</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="creator-avatar">SG</div>
+        <h2>Subrata Ghosh</h2>
+        <p class="muted">Videos &bull; Reels &bull; Text &bull; High-Res Photos</p>
+        <div class="platform-tags">
+          <span class="tag tag-yt">YouTube</span>
+          <span class="tag tag-fb">Facebook</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest Content Section -->
+  <section id="latest-content" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Latest Content</h2>
+          <p class="muted">Freshly published Videos, Reels, Text posts, and High-Res Photos</p>
+        </div>
+      </div>
+      <div id="latestGrid" class="content-grid"></div>
+    </div>
+  </section>
+
+  <!-- My Contents Section -->
+  <section id="my-contents" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>My Contents</h2>
+          <p class="muted">Filter by platform or content format</p>
+        </div>
+        <button class="btn btn-primary" onclick="openUploadModal('my')">+ Upload to My Contents</button>
+      </div>
+
+      <div class="filters">
+        <div class="filter-group">
+          <span class="filter-label">Platform:</span>
+          <button class="filter-btn active" data-filter-type="platform" data-value="all">All</button>
+          <button class="filter-btn" data-filter-type="platform" data-value="YouTube">YouTube</button>
+          <button class="filter-btn" data-filter-type="platform" data-value="Facebook">Facebook</button>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">Format:</span>
+          <button class="filter-btn active" data-filter-type="format" data-value="all">All</button>
+          <button class="filter-btn" data-filter-type="format" data-value="Video">Video</button>
+          <button class="filter-btn" data-filter-type="format" data-value="Reel">Reel</button>
+          <button class="filter-btn" data-filter-type="format" data-value="Text">Text</button>
+          <button class="filter-btn" data-filter-type="format" data-value="Photo">High-Res Photo</button>
+        </div>
+      </div>
+
+      <div id="myContentsGrid" class="content-grid"></div>
+    </div>
+  </section>
+
+  <!-- My Popular Content Section -->
+  <section id="popular-content" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>My Popular Content</h2>
+          <p class="muted">Most watched, liked, and shared highlights</p>
+        </div>
+        <button class="btn btn-primary" onclick="openUploadModal('popular')">+ Upload Popular Content</button>
+      </div>
+      <div id="popularGrid" class="content-grid"></div>
+    </div>
+  </section>
+
+  <!-- Best Engagement Sections (Facebook Followers & YouTube Subscribers) -->
+  <section id="engagement" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Community Leaderboards</h2>
+          <p class="muted">Recognizing our most active supporters across both platforms</p>
+        </div>
+      </div>
+
+      <div class="leaderboard-grid">
+        <!-- Facebook Best Engagement Followers -->
+        <div class="card">
+          <div class="leaderboard-title">
+            <span class="tag tag-fb">Facebook</span>
+            <h3>Best Engagement Followers</h3>
+          </div>
+          <ul id="fbLeaderboard" class="leaderboard-list"></ul>
+        </div>
+
+        <!-- YouTube Best Engagement Subscribers -->
+        <div class="card">
+          <div class="leaderboard-title">
+            <span class="tag tag-yt">YouTube</span>
+            <h3>Best Engagement Subscribers</h3>
+          </div>
+          <ul id="ytLeaderboard" class="leaderboard-list"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="card about-card">
+        <h2>About Subrata Ghosh</h2>
+        <p>
+          I am <strong>Subrata Ghosh</strong>, a dedicated content creator publishing educational and engaging content on
+          <strong>Facebook</strong> and <strong>YouTube</strong>. Across my channels, you will find in-depth
+          <strong>Videos</strong>, quick <strong>Reels</strong>, helpful <strong>Text posts</strong>, and
+          <strong>High-Resolution Photos</strong>.
+        </p>
+        <p class="muted">
+          This static website acts as an independent home for all my work, making it easy to browse, filter, upload new highlights, and celebrate top community members.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Subrata Ghosh. All rights reserved.</p>
+      <p class="muted">Built as a fast, zero-backend static website.</p>
+    </div>
+  </footer>
+
+  <!-- Upload Content Modal -->
+  <div id="uploadModal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" onclick="closeModal('uploadModal')"></div>
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('uploadModal')">&times;</button>
+      <h2>Upload Content</h2>
+      <form id="uploadForm" class="form">
+        <label>
+          Destination Section
+          <select id="uploadTarget" required>
+            <option value="my">My Contents</option>
+            <option value="popular">My Popular Content</option>
+          </select>
+        </label>
+        <label>
+          Title
+          <input type="text" id="uploadTitle" placeholder="Enter content title" required />
+        </label>
+        <div class="form-row">
+          <label>
+            Platform
+            <select id="uploadPlatform" required>
+              <option value="YouTube">YouTube</option>
+              <option value="Facebook">Facebook</option>
+            </select>
+          </label>
+          <label>
+            Content Type
+            <select id="uploadFormat" required>
+              <option value="Video">Video</option>
+              <option value="Reel">Reel</option>
+              <option value="Text">Text</option>
+              <option value="Photo">High-Res Photo</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          Description / Text Post Body
+          <textarea id="uploadDesc" rows="3" placeholder="Write a short description or full text post..." required></textarea>
+        </label>
+        <label>
+          Image / Thumbnail URL (optional)
+          <input type="url" id="uploadUrl" placeholder="https://example.com/image.jpg" />
+        </label>
+        <label>
+          Or Upload Local Image File (High-Res Preview)
+          <input type="file" id="uploadFile" accept="image/*" />
+        </label>
+        <label>
+          External Link (YouTube/Facebook URL, optional)
+          <input type="url" id="uploadLink" placeholder="https://youtube.com/..." />
+        </label>
+        <button type="submit" class="btn btn-primary btn-full">Publish Content</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sign In Modal -->
+  <div id="authModal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" onclick="closeModal('authModal')"></div>
+    <div class="modal-content modal-sm">
+      <button class="modal-close" onclick="closeModal('authModal')">&times;</button>
+      <h2 id="authTitle">Sign In</h2>
+      <p class="muted" id="authSubtitle">Sign in locally to manage your creator profile on this browser.</p>
+      <form id="authForm" class="form">
+        <label>
+          Name
+          <input type="text" id="authName" placeholder="Subrata Ghosh" required />
+        </label>
+        <label>
+          Email
+          <input type="email" id="authEmail" placeholder="you@example.com" required />
+        </label>
+        <label>
+          Password
+          <input type="password" id="authPassword" placeholder="Enter password" required />
+        </label>
+        <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- View Post / Lightbox Modal -->
+  <div id="viewModal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" onclick="closeModal('viewModal')"></div>
+    <div class="modal-content modal-lg">
+      <button class="modal-close" onclick="closeModal('viewModal')">&times;</button>
+      <div id="viewBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
